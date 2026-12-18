@@ -100,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         icon: const Icon(Icons.login, color: Colors.white),
                         label: const Text("Prijavi se", style: TextStyle(color: Colors.white)),
-                        onPressed: () {
+                        onPressed: () { //pokrece validatore
                           if (_formKey.currentState!.validate()) {
                             final success = context.read<AuthProvider>().login(
                               email: _emailController.text.trim(),
@@ -108,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                             if (success) {
                               Navigator.pushAndRemoveUntil(
-                                context,
+                                context, //svez pocetak, ne moze da se vrati na login
                                 MaterialPageRoute(builder: (_) => const RootScreen()),
                                 (route) => false,
                               );

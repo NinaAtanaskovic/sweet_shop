@@ -11,7 +11,7 @@ class CartProvider with ChangeNotifier {
   }
 
   void addProductToCart({required String productId}) {
-    _cartItems.putIfAbsent(
+    _cartItems.putIfAbsent( //ubaci samo ako ne postoji, ako postoji samo povecaj kolicinu
       productId,
       () => CartModel(cartId: const Uuid().v4(), productId: productId, quantity: 1),
     );
@@ -55,7 +55,7 @@ class CartProvider with ChangeNotifier {
     return total;
   }
 
-  int getItemsCount() {
+  int getItemsCount() {  //crveni broj na ikoni korpe
     int total = 0;
     _cartItems.forEach((key, value) => total += value.quantity);
     return total;

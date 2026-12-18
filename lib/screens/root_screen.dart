@@ -12,7 +12,7 @@ class RootScreen extends StatefulWidget {
   @override
   State<RootScreen> createState() => _RootScreenState();
 }
-
+//pamti samo koja je kartica izabrana
 class _RootScreenState extends State<RootScreen> {
   late List<Widget> screens;
   int currentScreen = 0;
@@ -38,7 +38,7 @@ class _RootScreenState extends State<RootScreen> {
         controller: controller,
         children: screens,
       ),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: NavigationBar( //koji ekran je ce da se prikazuje
         selectedIndex: currentScreen,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 10,

@@ -35,20 +35,20 @@ class OrdersScreen extends StatelessWidget {
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
+                        children: [ //za datum
                           TitlesTextWidget(
                             label:
                                 "${order.orderDate.day}.${order.orderDate.month}.${order.orderDate.year}. u ${order.orderDate.hour}:${order.orderDate.minute.toString().padLeft(2, '0')}",
                             fontSize: 14,
                           ),
-                          SubtitleTextWidget(
+                          SubtitleTextWidget( //cena
                             label: "${order.totalPrice.toStringAsFixed(0)} RSD",
                             fontWeight: FontWeight.bold,
                             color: AppColors.primary,
                           ),
                         ],
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 8), //mapa porudzbina
                       SubtitleTextWidget(
                         label: order.products.map((p) => p.productTitle).join(", "),
                         color: AppColors.mutedText,

@@ -111,7 +111,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       if (success) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text("Nalog je uspešno napravljen")),
-                        );
+                        ); //vraca nas kao prijavljene na pocetak 
                         Navigator.of(context).popUntil((route) => route.isFirst);
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(

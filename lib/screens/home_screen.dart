@@ -15,7 +15,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String? selectedCategory;
+  String? selectedCategory; //ovo ekran pamti
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text("Sweet Shop"),
         actions: [
-          IconButton(
+          IconButton(   //o nama ekran, put do AboutScreen
             icon: const Icon(Icons.info_outline),
             tooltip: "O nama",
             onPressed: () {
@@ -69,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 16),
             TitlesTextWidget(
-              label: selectedCategory ?? "Svi proizvodi",
+              label: selectedCategory ?? "Svi proizvodi", 
               fontSize: 18,
             ),
             const SizedBox(height: 10),

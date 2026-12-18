@@ -20,7 +20,7 @@ class CartScreen extends StatelessWidget {
     final productsProvider = Provider.of<ProductsProvider>(context);
     final authProvider = Provider.of<AuthProvider>(context);
     final cartItems = cartProvider.getCartItems.values.toList();
-
+    //za svaki cart item, pronadji product u productsProvider po productId
     return Scaffold(
       appBar: AppBar(title: const Text("Korpa")),
       body: cartItems.isEmpty
@@ -35,7 +35,7 @@ class CartScreen extends StatelessWidget {
                       final cartItem = cartItems[index];
                       final product = productsProvider.findByProductId(cartItem.productId);
                       if (product == null) return const SizedBox.shrink();
-                      return Container(
+                      return Container( //pojedinacni proizvod u korpi
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
@@ -43,7 +43,7 @@ class CartScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: AppColors.border),
                         ),
-                        child: Row(
+                        child: Row( //jedan red sa slikom i svime oko proizvoda
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(10),
@@ -67,7 +67,7 @@ class CartScreen extends StatelessWidget {
                                 children: [
                                   TitlesTextWidget(label: product.productTitle, fontSize: 15, maxLines: 1),
                                   const SizedBox(height: 4),
-                                  SubtitleTextWidget(
+                                  SubtitleTextWidget( 
                                     label: "${product.productPrice.toStringAsFixed(0)} RSD",
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.bold,
@@ -75,7 +75,7 @@ class CartScreen extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            IconButton(
+                            IconButton( //minus
                               icon: const Icon(Icons.remove_circle_outline),
                               onPressed: () => cartProvider.updateQty(
                                 productId: cartItem.productId,
@@ -83,7 +83,7 @@ class CartScreen extends StatelessWidget {
                               ),
                             ),
                             Text("${cartItem.quantity}", style: const TextStyle(fontWeight: FontWeight.bold)),
-                            IconButton(
+                            IconButton( //plus
                               icon: const Icon(Icons.add_circle_outline),
                               onPressed: () => cartProvider.updateQty(
                                 productId: cartItem.productId,
@@ -128,7 +128,7 @@ class CartScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                           ),
-                          onPressed: () {
+                          onPressed: () { //provera logovanja
                             if (!authProvider.isLoggedIn) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(content: Text("Morate biti prijavljeni da biste poručili")),
@@ -143,12 +143,12 @@ class CartScreen extends StatelessWidget {
                                 .whereType<ProductModel>()
                                 .toList();
 
-                            context.read<OrdersProvider>().placeOrder(
+                            context.read<OrdersProvider>().placeOrder( //kreira order
                                   products: orderedProducts,
                                   totalPrice: total,
                                 );
                             cartProvider.clearCart();
-
+                                              //izracuna sve i isprazni korpu
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (_) => const OrdersScreen()),

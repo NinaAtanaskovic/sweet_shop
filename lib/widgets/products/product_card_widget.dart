@@ -16,7 +16,7 @@ class ProductCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
+      onTap: () { //proveri da li je vidjeno
         context.read<ViewedProvider>().addToViewed(product.productId);
         Navigator.push(
           context,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ViewedProvider with ChangeNotifier {
-  // LinkedHashSet čuva redosled - najnovije viđeno ide na vrh
+  // čuva redosled - najnovije viđeno ide na vrh
   final List<String> _viewedIds = [];
 
   List<String> get getViewedIds => _viewedIds;

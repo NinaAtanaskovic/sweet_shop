@@ -14,7 +14,7 @@ class ViewRecentlyScreen extends StatelessWidget {
     final productsProvider = Provider.of<ProductsProvider>(context);
     final viewedProducts = viewedProvider.getViewedIds
         .map((id) => productsProvider.findByProductId(id))
-        .whereType<dynamic>()
+        .whereType<dynamic>()   //uzme listu sifara i za svaku nadje proizvod
         .where((p) => p != null)
         .toList();
 
@@ -25,7 +25,7 @@ class ViewRecentlyScreen extends StatelessWidget {
           if (viewedProducts.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.delete_forever_rounded),
-              onPressed: () => viewedProvider.clearViewed(),
+              onPressed: () => viewedProvider.clearViewed(),  //cisti na kantu
             ),
         ],
       ),

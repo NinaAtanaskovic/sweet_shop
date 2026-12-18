@@ -64,7 +64,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text("Link za reset je poslat (demo)")),
+                        const SnackBar(content: Text("Link za reset je poslat")),
                       );
                     }
                   },
